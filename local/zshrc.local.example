@@ -1,0 +1,14 @@
+# Copy to ~/.zshrc.local and edit for one machine only.
+
+# Private PATH entries:
+# path=("$HOME/bin" $path)
+
+# Work-only aliases:
+# alias dev="ssh my-dev-host"
+
+# Proxy helper used by proxy_on:
+# export PROXY_URL="http://127.0.0.1:7890"
+# export NO_PROXY_LIST="localhost,127.0.0.1,::1"
+
+# Project-specific environment:
+# export INSTALL_PREFIX="$HOME/workspace/project/deps-install"

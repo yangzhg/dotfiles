@@ -1,0 +1,14 @@
+# Copy to ~/.gitconfig.local and edit for one machine only.
+
+[user]
+	name =
+	email =
+
+# Example private credential helper:
+# [credential "https://github.com"]
+# 	helper =
+# 	helper = !gh auth git-credential
+
+# Example private URL rewrite:
+# [url "git@example.com:"]
+# 	insteadOf = https://example.com/

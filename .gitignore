@@ -1,0 +1,9 @@
+.DS_Store
+*.backup.*
+*.local
+*.secret
+*.key
+*.pem
+
+# Local test homes created while validating the installer.
+.tmp-home/

@@ -1,0 +1,101 @@
+[include]
+	path = ~/.gitconfig.local
+[core]
+	editor = vim
+	pager = delta
+	excludesFile = ~/.config/git/ignore
+	autocrlf = input
+	eol = lf
+	untrackedCache = true
+	whitespace = trailing-space,space-before-tab
+[alias]
+	co = checkout
+	ci = commit
+	st = status
+	br = branch
+	lg = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
+	ll = log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --stat
+	s = status -s
+	d = diff
+	ds = diff --staged
+	cp = cherry-pick
+	hist = log --pretty=format:'%h %ad | %s%d [%an]' --graph --date=short
+	type = cat-file -t
+	dump = cat-file -p
+	fum = fetch upstream master
+	rum = pull --rebase upstream master
+	push-it = push origin HEAD
+	unstage = reset HEAD --
+	last = log -1 HEAD
+	oops = commit --amend --no-edit
+	prune = fetch --prune
+	whois = branch --contains
+	cia = commit --amend
+	sw = switch
+	sc = switch -c
+	rs = restore
+	rss = restore --staged
+	rb = rebase
+	rbi = rebase -i
+	root = rev-parse --show-toplevel
+	current = branch --show-current
+[color]
+	diff = auto
+	status = auto
+	branch = auto
+	interactive = auto
+	ui = true
+[delta]
+	navigate = true
+	light = false
+	line-numbers = true
+	side-by-side = true
+[interactive]
+	diffFilter = delta --color-only
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+[pull]
+	rebase = true
+[rerere]
+	enabled = true
+	autoupdate = true
+[init]
+	defaultBranch = main
+[fetch]
+	prune = true
+	pruneTags = true
+[rebase]
+	autoStash = true
+	autoSquash = true
+	updateRefs = true
+	missingCommitsCheck = warn
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	colorMovedWS = allow-indentation-change
+	renames = true
+	mnemonicPrefix = true
+	interHunkContext = 3
+[commit]
+	verbose = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[column]
+	ui = auto
+[status]
+	branch = true
+	showStash = true
+	aheadBehind = true
+[help]
+	autoCorrect = prompt
+[protocol]
+	version = 2
+[checkout]
+	workers = 0
+	thresholdForParallelism = 100

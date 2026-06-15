@@ -1,0 +1,11 @@
+# Copy to ~/.bashrc.local and edit for one machine only.
+
+# Private PATH entries:
+# export PATH="$HOME/bin:$PATH"
+
+# Work-only aliases:
+# alias dev="ssh my-dev-host"
+
+# Proxy helper used by proxy_on:
+# export PROXY_URL="http://127.0.0.1:7890"
+# export NO_PROXY_LIST="localhost,127.0.0.1,::1"

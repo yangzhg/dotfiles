@@ -1,0 +1,7 @@
+brew "black"
+brew "clang-format"
+brew "go"
+brew "isort"
+brew "node"
+brew "prettier"
+brew "stylua"

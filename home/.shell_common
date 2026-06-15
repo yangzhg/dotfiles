@@ -1,0 +1,139 @@
+# Shared shell configuration for Bash and Zsh.
+
+for _dotfiles_prefix in /opt/homebrew /usr/local /home/linuxbrew/.linuxbrew; do
+  if [ -d "$_dotfiles_prefix/bin" ]; then
+    case ":$PATH:" in
+      *":$_dotfiles_prefix/bin:"*) ;;
+      *) PATH="$_dotfiles_prefix/bin:$PATH" ;;
+    esac
+  fi
+
+  if [ -d "$_dotfiles_prefix/sbin" ]; then
+    case ":$PATH:" in
+      *":$_dotfiles_prefix/sbin:"*) ;;
+      *) PATH="$_dotfiles_prefix/sbin:$PATH" ;;
+    esac
+  fi
+done
+unset _dotfiles_prefix
+export PATH
+
+export LANG="${LANG:-en_US.UTF-8}"
+export LC_CTYPE="${LC_CTYPE:-en_US.UTF-8}"
+export EDITOR="${EDITOR:-vim}"
+export VISUAL="${VISUAL:-$EDITOR}"
+
+if command -v eza >/dev/null 2>&1; then
+  alias ls="eza --group-directories-first --classify=auto --color=auto"
+  alias ll="eza -l --group-directories-first --git --classify=auto --color=auto"
+  alias la="eza -la --group-directories-first --git --classify=auto --color=auto"
+  alias l="eza -la --group-directories-first --git --classify=auto --color=auto"
+  alias lt="eza --tree --level=2 --group-directories-first --classify=auto --color=auto"
+else
+  case "$(uname -s)" in
+    Darwin)
+      export CLICOLOR=1
+      alias ls="command ls -GF"
+      alias ll="command ls -lhGF"
+      alias la="command ls -lAhGF"
+      alias l="command ls -lahGF"
+      ;;
+    *)
+      alias ls="command ls --color=auto -F"
+      alias ll="command ls -lh --color=auto -F"
+      alias la="command ls -lAh --color=auto -F"
+      alias l="command ls -lah --color=auto -F"
+      ;;
+  esac
+fi
+
+alias c="clear"
+alias ..="cd .."
+alias ...="cd ../.."
+alias ....="cd ../../.."
+alias -- -="cd -"
+alias v="$EDITOR"
+alias vi="$EDITOR"
+alias py="python3"
+alias serve="python3 -m http.server"
+alias jqp="jq ."
+alias ghpr="gh pr view --web"
+alias dfh="df -h"
+alias duh="du -sh"
+alias dus='du -sh ./*'
+alias now='date +"%Y-%m-%d %H:%M:%S"'
+
+alias g="git"
+alias gst="git status -sb"
+alias ga="git add"
+alias gaa="git add -A"
+alias gc="git commit"
+alias gcm="git commit -m"
+alias gco="git checkout"
+alias gsw="git switch"
+alias gsc="git switch -c"
+alias gd="git diff"
+alias gds="git diff --staged"
+alias gl="git pull --rebase"
+alias gp="git push"
+alias gpf="git push --force-with-lease"
+alias glg="git lg"
+
+pathls() {
+  local old_ifs path_entry
+  old_ifs="$IFS"
+  IFS=:
+  for path_entry in $PATH; do
+    printf '%s\n' "$path_entry"
+  done
+  IFS="$old_ifs"
+}
+
+groot() {
+  local root
+  root=$(git rev-parse --show-toplevel 2>/dev/null) || return
+  cd "$root" || return
+}
+
+activate() {
+  local venv="${1:-.venv}"
+  # shellcheck disable=SC1090
+  . "$venv/bin/activate"
+}
+
+mkcd() {
+  if [ "$#" -ne 1 ]; then
+    printf '%s\n' "usage: mkcd <dir>" >&2
+    return 2
+  fi
+
+  mkdir -p "$1" && cd "$1" || return
+}
+
+proxy_on() {
+  if [ -z "${PROXY_URL:-}" ]; then
+    printf '%s\n' "Set PROXY_URL in a shell local file before using proxy_on" >&2
+    return 1
+  fi
+
+  export http_proxy="$PROXY_URL"
+  export https_proxy="$PROXY_URL"
+  export HTTP_PROXY="$PROXY_URL"
+  export HTTPS_PROXY="$PROXY_URL"
+  export no_proxy="${NO_PROXY_LIST:-localhost,127.0.0.1,::1}"
+  export NO_PROXY="$no_proxy"
+}
+
+proxy_off() {
+  unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY no_proxy NO_PROXY
+}
+
+proxy_status() {
+  printf 'http_proxy=%s\n' "${http_proxy:-off}"
+  printf 'https_proxy=%s\n' "${https_proxy:-off}"
+}
+
+if [ -r "$HOME/.cargo/env" ]; then
+  # shellcheck disable=SC1091
+  . "$HOME/.cargo/env"
+fi
